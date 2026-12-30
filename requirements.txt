@@ -1,2 +1,2 @@
-crewai
-google-generativeai
+crewai[google-genai]
+google-genai
