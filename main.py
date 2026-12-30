@@ -1,9 +1,14 @@
 import os
 from crewai import Agent, Crew, LLM, Task
 
+api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+if api_key:
+    os.environ["GEMINI_API_KEY"] = api_key
+    os.environ["GOOGLE_API_KEY"] = api_key
+
 llm = LLM(
     model="gemini/gemini-2.5-flash",
-    api_key=os.environ.get("GEMINI_API_KEY"),
+    api_key=api_key,
 )
 
 PRODUCTS = (
