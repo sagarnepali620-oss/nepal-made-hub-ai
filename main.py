@@ -1,62 +1,44 @@
-llm = LLM(
-    model="gemini/gemini-2.5-flash", api_key=os.environ.get("GEMINI_API_KEY")
-)
+import os
+from crewai import Agent, Crew, LLM, Task
+llm = LLM(model="gemini/gemini-2.5-flash", api_key=os.environ.get("GEMINI_API_KEY"))
 
-PRODUCTS = (
-    "बफ सुकुटी, घरमै बनाएको लोकल अचार, लोकल धान र चामल (स्थानीय अर्गानिक जात),"
+PRODUCTS = ("बफ सुकुटी, घरमै बनाएको लोकल अचार, लोकल धान र चामल (स्थानीय अर्गानिक जात),"
     " हेम्प (Hemp) का ब्यागहरू (ब्याकप्याक, साइड ब्याग आदि),"
-    " र अन्य शुद्ध नेपाली लोकल उत्पादनहरू"
-)
-
+    " र अन्य शुद्ध नेपाली लोकल उत्पादनहरू")
 DELIVERY_AREA = "काठमाडौँ उपत्यका र वरिपरि (भक्तपुर, ललितपुर, र आसपासका क्षेत्र)"
-WHATSAPP_NUMBER = "9818188090"
-
-PRICING_NOTE = (
-    "गाउँ वा लोकलको वास्तविक भाउभन्दा प्रचार, प्याकिङ, डेलिभरी र मार्जिन"
+WHATSAPP_NUMBER = "९८१८१८८०९०"
+PRICING_NOTE = ("गाउँ वा लोकलको वास्तविक भाउभन्दा प्रचार, प्याकिङ, डेलिभरी र मार्जिन"
     " कभर हुने गरी अलिकति बढी मूल्य जोडेर स्पष्ट र फिक्स प्राइस (Fixed Price)"
     " नीति राख्ने। पोस्टमा सस्तो वा घटी मूल्य नलेख्ने; बरू शुद्ध गुणस्तर,"
     " सीमित स्टक, र काठमाडौँ वरिपरि सहज डेलिभरीलाई जोड दिने। अर्डर र फिक्स"
     f" मूल्य सूचीको लागि WhatsApp नम्बर {WHATSAPP_NUMBER} मा म्यासेज गर्न"
-    " लगाउने।"
-)
+    " लगाउने।")
 
-ceo = Agent(
-    role="Nepal Made Hub CEO",
-    goal=(
-        f"{DELIVERY_AREA} मा {PRODUCTS} को बिक्री बढाउने र प्रचार/मार्जिन"
-        " धानिने फिक्स प्राइस रणनीति बनाउने"
-    ),
+ceo = Agent(role="Nepal Made Hub CEO",
+    goal=(f"{DELIVERY_AREA} मा {PRODUCTS} को बिक्री बढाउने र प्रचार/मार्जिन"
+        " धानिने फिक्स प्राइस रणनीति बनाउने"),
     backstory="तपाईं अनुभवी नेपाली बिजनेस लिडर हुनुहुन्छ।",
-    llm=llm,
-)
+    llm=llm,)
 
-marketer = Agent(
-    role="Marketing Manager",
-    goal=(
-        f"{DELIVERY_AREA} का ग्राहक लक्षित गर्दै {PRODUCTS} को विशेषता,"
+marketer = Agent(role="Marketing Manager",
+    goal=(f"{DELIVERY_AREA} का ग्राहक लक्षित गर्दै {PRODUCTS} को विशेषता,"
         f" {PRICING_NOTE} र WhatsApp नम्बर {WHATSAPP_NUMBER} सहित आकर्षक नेपाली"
-        " फेसबुक पोस्ट बनाउने"
-    ),
+        " फेसबुक पोस्ट बनाउने"),
     backstory="तपाईं सोसल मिडिया प्रमोसन विशेषज्ञ हुनुहुन्छ।",
-    llm=llm,
-)
+    llm=llm,)
 
-t1 = Task(
-    description=(
+t1 = Task(description=(
         f"आज {DELIVERY_AREA} मा Nepal Made Hub का सामानहरू ({PRODUCTS}) बेच्न"
-        f" ३ बुँदे व्यावहारिक रणनीति बनाउनुहोस्। नियम: {PRICING_NOTE}"
-    ),
+        f" ३ बुँदे व्यावहारिक रणनीति बनाउनुहोस्। नियम: {PRICING_NOTE}"),
     expected_output="३ बुँदे रणनीति",
-    agent=ceo,
-)
+    agent=ceo,)
 
 t2 = Task(
-    description=(
-        f"उक्त रणनीति अनुसार {DELIVERY_AREA} का ग्राहकका लागि {PRODUCTS}"
+    description=(f"उक्त रणनीति अनुसार {DELIVERY_AREA} का ग्राहकका लागि {PRODUCTS}"
         f" समेटिएको छोटो, आकर्षक नेपाली फेसबुक पोस्ट लेख्नुहोस्। अन्त्यमा"
         f" WhatsApp अर्डरको लागि {WHATSAPP_NUMBER} अनिवार्य राख्नुहोस्।"
-        f" नियम: {PRICING_NOTE}"
-    ),
+        f" नियम: {PRICING_NOTE}"),
     expected_output="तयार फेसबुक पोस्ट",
-    agent=marketer,
-)
+    agent=marketer,)
+print(Crew(agents=[ceo, marketer], tasks=[t1, t2]).kickoff())
+print(Crew(agents=[ceo, marketer], tasks=[t1, t2]).kickoff())
