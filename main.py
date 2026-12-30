@@ -56,4 +56,9 @@ t2 = Task(
 )
 
 result = Crew(agents=[ceo, marketer], tasks=[t1, t2]).kickoff()
-print(result)
+post_text = str(result)
+
+with open("post.md", "w", encoding="utf-8") as f:
+    f.write(post_text)
+
+print(post_text)
