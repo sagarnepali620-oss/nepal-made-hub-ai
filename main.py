@@ -55,6 +55,5 @@ t2 = Task(
     agent=marketer,
 )
 
-if _name_ == "_main_":
-    result = Crew(agents=[ceo, marketer], tasks=[t1, t2]).kickoff()
-    print(result)
+result = Crew(agents=[ceo, marketer], tasks=[t1, t2]).kickoff()
+print(result)
