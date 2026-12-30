@@ -7,7 +7,7 @@ if api_key:
     os.environ["GOOGLE_API_KEY"] = api_key
 
 llm = LLM(
-    model="gemini/gemini-2.5-flash",
+    model="gemini/gemini-3.5-flash-lite",
     api_key=api_key,
 )
 
